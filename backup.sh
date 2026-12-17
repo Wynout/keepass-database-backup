@@ -13,9 +13,9 @@ SCRIPT_NAME="$(basename "$0")"
 # KeePass databases to backup - add your database paths here
 KEEPASS_DATABASES=(
     # Example entries - replace with your actual database paths
-    "./example-keepass-bob.kbdx"                      # Bob's database
-    "./example-keepass-kevin.kbdx"                    # Kevin's database
-    "./example-keepass-stuart.kbdx"                   # Stuart's database
+    "./example-keepass-bob.kdbx"                      # Bob's database
+    "./example-keepass-kevin.kdbx"                    # Kevin's database
+    "./example-keepass-stuart.kdbx"                   # Stuart's database
     # "/home/user/documents/keepass-personal.kbdx"    # Personal database
     # "/home/user/dropbox/keepass-work.kbdx"          # Work database
     # "/media/external/keepass-backup.kbdx"           # External drive
@@ -77,16 +77,19 @@ create_backup_dir() {
 }
 
 # Extract name from KeePass filename
-# keepass-bob.kbdx -> bob
+# keepass-bob.kdbx -> bob
 extract_name() {
     local filename="$1"
-    local basename=$(basename "$filename" .kbdx)
+    local name
+    name=$(basename "$filename")
+    name="${name%.kdbx}"
+    name="${name%.kbdx}"
 
     # Remove keepass- prefix if present
-    if [[ "$basename" == keepass-* ]]; then
-        echo "${basename#keepass-}"
+    if [[ "$name" == keepass-* ]]; then
+        echo "${name#keepass-}"
     else
-        echo "$basename"
+        echo "$name"
     fi
 }
 
@@ -162,7 +165,7 @@ create_backup() {
     fi
 
     # Create backup filename
-    backup_filename="${mod_date}_keepass-${name}_${hash}.kbdx"
+    backup_filename="${mod_date}_keepass-${name}_${hash}.kdbx"
     backup_path="${BACKUP_DIR}/${backup_filename}"
 
     # Check if backup already exists

@@ -4,7 +4,7 @@ A Bash script for creating secure, timestamped backups of KeePass database files
 
 ## What It Does
 
-- **Automatic Backups**: Creates timestamped backups of KeePass (.kbdx) files
+- **Automatic Backups**: Creates timestamped backups of KeePass (.kdbx) files
 - **Duplicate Prevention**: Uses MD5 hashing to avoid backing up identical content
 - **Flexible Configuration**: Define exact database locations to backup
 - **Secure Storage**: Sets backup permissions to 600 (owner read/write only)
@@ -41,9 +41,9 @@ Define your KeePass databases in the `KEEPASS_DATABASES` array:
 
 ```bash
 KEEPASS_DATABASES=(
-    "/home/user/documents/keepass-personal.kbdx"
-    "~/dropbox/keepass-work.kbdx"
-    "/media/external/backup.kbdx"
+    "/home/user/documents/keepass-personal.kdbx"
+    "~/dropbox/keepass-work.kdbx"
+    "/media/external/backup.kdbx"
 )
 ```
 
@@ -77,9 +77,9 @@ export BACKUP_DIR="/mnt/external-drive/keepass-backups"
 
 ## Backup Format
 
-Backups are saved as: `YYYY-mm-dd_HH-MM-SS_keepass-{name}_md5hash.kbdx`
+Backups are saved as: `YYYY-mm-dd_HH-MM-SS_keepass-{name}_md5hash.kdbx`
 
-Example: `2025-09-09_14-30-45_keepass-personal_a1b2c3d4e5f6.kbdx`
+Example: `2025-09-09_14-30-45_keepass-personal_a1b2c3d4e5f6.kdbx`
 
 ## Automation on Arch Linux
 
@@ -163,8 +163,8 @@ $ ./backup.sh
 [INFO] Using backup directory: /home/user/Documents/KeePass-Backups
 [INFO] Backup directory ready: /home/user/Documents/KeePass-Backups
 [INFO] Processing 2 configured databases
-[INFO] Creating backup: 2025-09-09_14-30-45_keepass-personal_a1b2c3d4e5f6.kbdx
-[INFO] Backup already exists: 2025-09-09_13-37-00_keepass-work_f7g8h9i0.kbdx
+[INFO] Creating backup: 2025-09-09_14-30-45_keepass-personal_a1b2c3d4e5f6.kdbx
+[INFO] Backup already exists: 2025-09-09_13-37-00_keepass-work_f7g8h9i0.kdbx
 [INFO] Processed 2 configured databases
 [INFO] Backup process completed
 [INFO] Processed: 2, Successful: 2, Failed: 0
@@ -174,7 +174,7 @@ $ ./backup.sh
 
 ```bash
 $ ./backup.sh
-[ERROR] Database not found: /missing/path/database.kbdx
+[ERROR] Database not found: /missing/path/database.kdbx
 [INFO] Processing 2 configured databases
 [INFO] Backup process completed
 [INFO] Processed: 2, Successful: 1, Failed: 1
